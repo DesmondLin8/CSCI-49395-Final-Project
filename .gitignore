@@ -1,7 +1,20 @@
+# Python environments
 .venv/
+.venv-paper2/
+.venv-paper2-test/
+
+# Python cache files
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Environment variables
 .env
+
+# Cloned upstream repositories
+/fedrap/
+/paper2-differential-privacy/
+
+# Data and experiment outputs
 data/
 results/
