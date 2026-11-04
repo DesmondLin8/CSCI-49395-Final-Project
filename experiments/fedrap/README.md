@@ -66,8 +66,9 @@ The only change from the upstream README command is `--lambda 1e-3`.
 **Ours:**
 - Set up and ran their code on ML-100K. Source changes to their code: TODO (list modified files, or "none").
 - Found the lambda = 0.1 divergence, ran the pilots, chose lambda = 1e-3.
-- Reporting: we report test HR@10 / NDCG@10 at the best-validation round. The upstream script picks its best round using the test set.
-- 3-seed baseline on ML-100K.
+- Reporting: main result is test HR@10 / NDCG@10 at the final round (100), with no round selection. Validation HR@10 saturates at 1.0 on this setup, so "best-validation round" picks an arbitrary early round. The upstream script picks its best round using the test set, which we do not do.
+
+- -3-seed baseline on ML-100K.
 - Planned: port Paper 2's (Muellner et al.) randomized-response noise, preprocessing, split and metrics into FedRAP, then run epsilon in {5, 1, 0.1} plus no noise on ML-1M.
 
 ## Results
