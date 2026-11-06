@@ -18,3 +18,12 @@ __pycache__/
 # Data and experiment outputs
 data/
 results/
+venv/
+venv311/
+saved/
+log/
+log_tensorboard/
+train.log
+tune.log
+nohup.out
+dataset/
