@@ -1,30 +1,26 @@
 # FedRAP baseline
 
-Instructions for reproducing FedRAP as the baseline for our project. This folder has no FedRAP code and no data.
+Reproduction of FedRAP (Li, Long, Zhou, ICLR 2024) on MovieLens-100K, 3 seeds. This folder has no FedRAP code and no data.
 
 ## Source
 
-- Paper: Li, Long, Zhou. *Federated Recommendation with Additive Personalization*. ICLR 2024.
-- Code: https://github.com/mtics/FedRAP
-- Commit used: `d6ee2ac97d0257be8f07ad123114ae6df0eb3d99`
-- The upstream repo has no license, so we do not copy its code here. Clone it into `fedrap/` (git-ignored). Our changes will live in our fork: https://github.com/sher-prog/FedRAP
+- Authors' code: https://github.com/mtics/FedRAP (commit `d6ee2ac97d0257be8f07ad123114ae6df0eb3d99`)
+- Our fork, used for all runs: https://github.com/sher-prog/FedRAP (commit `dc7efb3`)
 
 ## Setup
 
 From the root of this repo:
 
 ```bash
-git clone https://github.com/mtics/FedRAP.git fedrap
+git clone https://github.com/sher-prog/FedRAP.git fedrap
 cd fedrap
-git checkout d6ee2ac97d0257be8f07ad123114ae6df0eb3d99
+git checkout dc7efb3
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ## Data
-
-Never commit data files. The MovieLens license forbids redistribution. `datasets/` is git-ignored.
 
 From the root of this repo:
 
@@ -37,9 +33,9 @@ tr '\t' ',' < ml-100k/u.data > ml-100k.dat
 cd ../..
 ```
 
-`ml-100k.dat` should start with `196,242,3,881250949`. FedRAP reads it from `../datasets/movielens/` when run from `fedrap/`.
+`ml-100k.dat` should start with `196,242,3,881250949`. Data is not committed (MovieLens license).
 
-## Run the baseline
+## Run
 
 From `fedrap/` with the venv active:
 
@@ -51,26 +47,18 @@ OMP_NUM_THREADS=2 python train.py --alias FedRAP --dataset movielens --data_file
 
 Repeat with `--seed 1 --comment base_s1` and `--seed 2 --comment base_s2`.
 
-The only change from the upstream README command is `--lambda 1e-3`.
-
-**Why not the default lambda = 0.1:** the loss contains `- lambda * MSE(personal embedding, shared embedding)`, which has no lower bound. With lambda = 0.1, our seed-0 run went from loss -300 and validation HR@10 0.43 (round 10) to loss -97,228 and validation HR@10 0.26 (round 17), so we stopped it. 20-round pilots with lambda in {1e-2, 1e-3, 0} were all stable. We chose 1e-3 by validation HR@10. This was one run on one machine.
+This is the authors' README command with `--lambda 1e-3`. The default `--lambda 0.1` diverged in our seed-0 run, because the loss term `-lambda * MSE(...)` has no lower bound.
 
 ## Authors' work vs. ours
 
-**Original authors (Li, Long, Zhou):**
-- The FedRAP method and all code in the cloned repo.
-- The evaluation protocol: leave-one-out split, 99 sampled negatives, HR@10 / NDCG@10.
-- The default hyperparameters and the results in the paper.
-- Their own DP variant, which uses a different protocol. We do not reuse it.
+**Authors:** the FedRAP method, all code, the evaluation protocol (leave-one-out, 99 sampled negatives, HR@10 / NDCG@10), the default hyperparameters, and the paper's results.
 
 **Ours:**
-- Set up and ran their code on ML-100K. Source changes to their code: TODO (list modified files, or "none").
-- Found the lambda = 0.1 divergence, ran the pilots, chose lambda = 1e-3.
-- Reporting: main result is test HR@10 / NDCG@10 at the final round (100), with no round selection. Validation HR@10 saturates at 1.0 on this setup, so "best-validation round" picks an arbitrary early round. The upstream script picks its best round using the test set, which we do not do.
-
-- -3-seed baseline on ML-100K.
-- Planned: port Paper 2's (Muellner et al.) randomized-response noise, preprocessing, split and metrics into FedRAP, then run epsilon in {5, 1, 0.1} plus no noise on ML-1M.
+- Ran their code on ML-100K with 3 seeds.
+- Three compatibility fixes, with no change to the algorithm: CUDA off by default, `random.sample(sorted(x), k)` instead of sampling from a set, `np.isin` instead of `np.in1d`. Diff: https://github.com/sher-prog/FedRAP/compare/d6ee2ac97d0257be8f07ad123114ae6df0eb3d99...dp-experiments
+- Chose `--lambda 1e-3` using validation HR@10.
+- Report test metrics at the final round (100), with no round selection.
 
 ## Results
 
-See [`summaries/`](../../summaries/). Raw logs and `.npz` files stay local.
+See [`summaries/`](../../summaries/).
