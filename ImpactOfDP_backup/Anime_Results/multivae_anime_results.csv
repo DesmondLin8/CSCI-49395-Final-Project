@@ -1,0 +1,4 @@
+Tier,Users,Items,Interactions,Peak RAM (GiB),Runtime (seconds),Seed
+Anime T1,2000,5874,221063,2.39,53.6,0
+Anime T2,6000,6695,667161,2.45,111.44,0
+Anime T3,10000,6996,1101787,2.51,125.9,0
