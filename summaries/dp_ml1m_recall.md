@@ -19,9 +19,10 @@ FedRAP fork), on byte-identical DP splits.
   more than FedRAP does.
 - Random lands on its analytic floor (10/3430 = 0.0029), which validates
   the scorer end to end.
-- All 6,035 users had their top-10 changed at every budget, in both models.
+- Every user's top-10 changed at every budget in both models, except one
+  user for MultVAE at eps = 1 (6,034 of 6,035).
 - Niche-to-mainstream Recall gap widens 2.03x -> 2.73x (MultVAE) and
   4.48x -> 5.04x (FedRAP). Random's ratio is 1.04x, so the gap is produced
   by the models, not the measurement.
 
-Source: results/metrics.csv, results/metrics_by_group.csv
+Source: summaries/data/metrics.csv, summaries/data/metrics_by_group.csv

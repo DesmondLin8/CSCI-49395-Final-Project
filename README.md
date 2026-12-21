@@ -43,7 +43,8 @@ Full-catalogue Recall@10 on MovieLens-1M:
 - FedRAP keeps a larger share of its own score than MultVAE, but sits below a
   non-personalized Popularity baseline at every budget, including with no
   privacy applied at all. Popularity keeps more of its score than FedRAP does.
-- All 6,035 users had their top-10 changed at every budget, in both models.
+- Every user's top-10 changed at every budget in both models, except one
+  user for MultVAE at eps = 1 (6,034 of 6,035).
 - The niche-to-mainstream Recall gap widens under privacy: 2.03x to 2.73x for
   MultVAE, 4.48x to 5.04x for FedRAP. Random's ratio stays near 1.0, so the
   gap comes from the models, not the measurement.
@@ -59,7 +60,7 @@ Full-catalogue Recall@10 on MovieLens-1M:
 | `experiments/scaling/` | Experiment 2 method, Anime tiers |
 | `summaries/` | Written results |
 | `summaries/data/` | Raw metric CSVs |
-| `notebooks/` | Preprocessing notebook |
+| `notebooks/` | The authors' preprocessing notebook, run as-is |
 | `ImpactOfDP_backup/` | Paper 2 reproduction code and the splits it produced |
 
 ## Where the code lives
@@ -69,7 +70,9 @@ repository, on its own branch:
 
 https://github.com/sher-prog/FedRAP/tree/paper2-pipeline
 
-13 commits, 17 files changed, 1,547 insertions against upstream `d6ee2ac`.
+15 commits against upstream `d6ee2ac`: 18 code and result files, 1,564
+insertions, 39 deletions, plus 36 saved top-10 prediction files and 42
+training logs.
 See [`experiments/fedrap/EXTENSION.md`](experiments/fedrap/EXTENSION.md).
 
 Datasets are not committed, under the MovieLens and Kaggle licenses. Each

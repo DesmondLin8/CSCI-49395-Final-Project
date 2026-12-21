@@ -36,7 +36,7 @@ Both models, same configurations as Experiment 1, on each tier. One run per
 model per tier: **5 federated rounds, no DP, seed 0.** Privacy budgets were
 left out because the question here is cost, not accuracy.
 
-Measured with `/usr/bin/time`. Runtime is elapsed wall-clock; peak memory is
+Measured with `/usr/bin/time -v`. Runtime is elapsed wall-clock; peak memory is
 Maximum RSS, converted to GiB.
 
 These are fixed-budget runs. The comparison is
@@ -46,5 +46,6 @@ fair, since both models get the same budget, but it measures cost only.
 
 [`summaries/scaling_anime_memory.md`](../../summaries/scaling_anime_memory.md).
 
-The notebook that produced them is `experiments/scaling/Experiment_2.ipynb`,
-on the `add-exp2-notebook` branch.
+The notebook that produced them is
+[`Experiment_2.ipynb`](Experiment_2.ipynb). The same notebook is in the fork
+at `notebooks/Experiment_2.ipynb`.
