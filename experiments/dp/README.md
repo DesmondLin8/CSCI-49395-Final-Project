@@ -6,7 +6,7 @@ in the FedRAP fork.
 
 ## Source
 
-- Authors' code: https://github.com/pmuellner/ImpactOfDifferentialPrivacy
+- Authors' code: https://github.com/pmuellner/ImpactOfDP
 - Our copy, with the privacy budgets narrowed: `ImpactOfDP_backup/ImpactOfDP/`
 - FedRAP fork: https://github.com/sher-prog/FedRAP/tree/paper2-pipeline
 
@@ -44,10 +44,15 @@ is therefore not explained by having less data.
 
 | Model | Where it ran | Seeds |
 |---|---|---|
-| MultiVAE | RecBole 1.1.1, Colab T4 GPU | 0-4 |
+| MultiVAE | RecBole 1.1.1, Colab T4 GPU | trained 0-4, scored 0 and 1 |
 | FedRAP | the fork, Apple M1, CPU | 0, 1 |
 | Popularity | `scripts/baseline.py` in the fork | - |
 | Random | `scripts/baseline.py` in the fork | - |
+
+Both models were scored on seeds 0 and 1, so the comparison is matched.
+MultiVAE seeds 2-4 were trained but not scored; their prediction files are
+kept in the fork at `saved/ml1m/MultiVAE_extra_seeds/`. Popularity and Random
+are deterministic given the privatized data, so each ran once at seed 0.
 
 MultiVAE used the authors' hyperparameter configuration from their `hp/`
 folder, without tuning, so it would not get an unfair advantage over FedRAP.

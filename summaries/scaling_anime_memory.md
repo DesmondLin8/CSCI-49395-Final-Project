@@ -2,7 +2,7 @@
 
 45,529 filtered users, shuffled once, nested tiers T1 (2,000) subset of
 T2 (6,000) subset of T3 (10,000). Same fixed training budget for both
-models. Measured with /usr/bin/time -l.
+models. Measured with /usr/bin/time -v.
 
 ## Peak RAM (GiB)
 
