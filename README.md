@@ -91,5 +91,4 @@ to MultiVAE and to eps in {1, 0.1, 0.01}, generated the splits, trained twenty
 MultiVAE models with RecBole 1.1.1, and compared against the published
 figures. Prepared the Anime dataset and ran the MultiVAE scaling measurements.
 
-**Desmond Lin** — Preprocessing notebook. LightGCN baseline as an additional
-non-private reference, Recall@10 0.1613 against 0.1669 published.
+**Desmond Lin** — Preprocessing notebook. 
