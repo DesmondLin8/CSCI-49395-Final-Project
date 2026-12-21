@@ -27,4 +27,4 @@ models. Measured with /usr/bin/time -l.
 - These are fixed-budget runs, not trained to convergence. The comparison
   is fair (same budget for both) but measures cost, not accuracy.
 
-TODO: record the exact round budget used.
+Round budget: 5 federated rounds for both models, no DP, seed 0.
